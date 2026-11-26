@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="[Short description of this page for Google, around 150 characters]" />
+  <title>About Us — TopShelf Brands</title>
+  <link rel="icon" type="image/png" href="assets/Icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & variables ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0d1b2e;
+      --navy-mid: #122240;
+      --gold: #c9a84c;
+      --gold-light: #e0c272;
+      --cream: #f5f0e8;
+      --cream-dark: #ede8df;
+      --white: #ffffff;
+      --text-dark: #0d1b2e;
+      --text-muted: #6b7280;
+      --border: #e5e0d8;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--text-dark); background: var(--cream); line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ── Main alignment ── */
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+    /* ── Topbar ── */
+    .topbar {
+      background: #081425;
+      color: #d7e3f0;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-inner { padding: 8px 0; display: flex; justify-content: space-between; }
+    .topbar-right { display: flex; gap: 20px; align-items: center; }
+    .topbar-right a { color: #d7e3f0; font-weight: 500; transition: color .2s; }
+    .topbar-right a:hover { color: var(--gold); }
+
+    /* ── Navbar ── */
+    .navbar {
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar-inner { height: 68px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--navy);
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 2px;
+    }
+    .logo-text { line-height: 1.1; }
+    .logo-text strong { display: block; font-size: 15px; font-weight: 500; font-family: var(--font-display); color: var(--navy); letter-spacing: .5px; }
+    .logo-text span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: 13px; color: var(--text-dark); transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 13px;
+      padding: 9px 20px;
+      border-radius: 2px;
+      display: flex; align-items: center; gap: 6px;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--navy-mid); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: .3s; }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      gap: 12px;
+    }
+    .mobile-menu a { font-size: 14px; color: var(--text-dark); padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu.open { display: flex; }
+
+    /* ── Section basics ── */
+    section { padding: 80px 0; }
+    .section-tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+    .section-sub { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 36px; max-width: 480px; }
+
+    /* ── Buttons ── */
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 12px 22px;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: background .2s;
+    }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 13px 26px;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background .2s;
+    }
+    .btn-navy:hover { background: var(--navy-mid); }
+    .btn-outline-navy {
+      background: transparent;
+      color: var(--navy);
+      font-size: 13px;
+      padding: 13px 26px;
+      border-radius: 2px;
+      border: 1px solid var(--navy);
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background .2s, color .2s;
+    }
+    .btn-outline-navy:hover { background: var(--navy); color: var(--white); }
+
+    /* ── Page header (replaces the homepage hero) ── */
+    .page-hero { background: var(--navy); padding: 80px 0; }
+    .page-hero .section-tag { color: var(--gold); }
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5vw, 60px);
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .page-hero h1 em { font-style: normal; color: var(--gold); }
+    .page-hero p { font-size: 15px; color: #a0b4c8; line-height: 1.8; max-width: 560px; }
+
+    /* ── Page content blocks (edit or duplicate these) ── */
+    .content-light { background: var(--cream); }
+    .content-dark  { background: var(--cream-dark); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .prose p { font-size: 14px; color: #444; line-height: 1.8; margin-bottom: 16px; }
+    .prose p:last-child { margin-bottom: 0; }
+    .check-list { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: #444; line-height: 1.5; }
+    .check-list li::before {
+      content: ''; width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='none' stroke='%23c9a84c' stroke-width='1.5'/%3E%3Cpath d='M5 8l2 2 4-4' stroke='%23c9a84c' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(13,27,46,0.08); border: 1px solid rgba(13,27,46,0.08); border-radius: 3px; overflow: hidden; }
+    .card { background: #fff; padding: 28px 24px; }
+    .card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 500; color: var(--navy); margin-bottom: 8px; }
+    .card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+    /* ── CTA band ── */
+    .cta-band {
+      background: var(--cream-dark);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 40px;
+      text-align: center;
+    }
+    .cta-band .section-tag { justify-content: center; display: flex; }
+    .cta-band h2 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 48px); font-weight: 500; color: var(--navy); margin-bottom: 12px; line-height: 1.1; }
+    .cta-band p { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── Footer ── */
+    footer { background: var(--navy); padding: 60px 40px 32px; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand .logo { margin-bottom: 14px; }
+    .footer-brand .logo-icon { background: var(--gold); color: var(--navy); }
+    .footer-brand .logo-text strong { color: var(--white); }
+    .footer-brand .logo-text span { color: #8fa8c4; }
+    .footer-brand p { font-size: 13px; color: #8fa8c4; line-height: 1.7; max-width: 280px; }
+    .footer-col h5 { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .footer-col li { margin-bottom: 8px; }
+    .footer-col a, .footer-col span { font-size: 13px; color: #8fa8c4; transition: color .2s; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: 12px; color: #8fa8c4; }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: 12px; color: #8fa8c4; transition: color .2s; }
+    .footer-bottom-links a:hover { color: var(--white); }
+
+    /* ── Mobile ── */
+    @media (max-width: 768px) {
+      .topbar { font-size: 11px; padding: 6px 16px; }
+      .topbar-right { display: none; }
+      .navbar { padding: 0 16px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 48px 0; }
+      .page-hero { padding: 48px 0; }
+      .two-col { grid-template-columns: 1fr; gap: 32px; }
+      .card-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .cta-band { padding: 48px 20px; }
+      .container { padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>[Short tagline, e.g. UK wholesale distributor of health &amp; beauty]</span>
+      <div class="topbar-right">
+        <a href="#">Trade login</a>
+        <a href="tel:+44XXXXXXXXXX">[Your real phone number]</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar (links point back to the homepage sections) -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">T</div>
+        <div class="logo-text">
+          <strong>TopShelf</strong>
+          <span>Brands</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html#catalogue">Catalogue</a>
+        <a href="index.html#brands">Brand partners</a>
+        <a href="index.html#how">How it works</a>
+        <a href="about.html" class="active">About us</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <a href="apply.html" class="nav-cta">Apply for account →</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html#catalogue">Catalogue</a>
+    <a href="index.html#brands">Brand partners</a>
+    <a href="index.html#how">How it works</a>
+    <a href="about.html">About us</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="apply.html" style="color:var(--gold);font-weight:500">Apply for account →</a>
+  </div>
+
+  <!-- Page header -->
+  <header class="page-hero">
+    <div class="container">
+      <div class="section-tag">About us</div>
+      <h1>[Page headline, e.g. <em>Who we are</em>]</h1>
+      <p>[One or two sentences introducing the business.]</p>
+    </div>
+  </header>
+
+  <!-- ═════════ PAGE CONTENT STARTS HERE ═════════ -->
+
+  <!-- Block 1: text left, image right -->
+  <section class="content-light">
+    <div class="container two-col">
+      <div class="prose">
+        <div class="section-tag">Our story</div>
+        <div class="section-title">[Section heading]</div>
+        <p>[Paragraph 1]</p>
+        <p>[Paragraph 2]</p>
+      </div>
+      <div>
+        <img src="assets/your-image.jpg" alt="[Describe the image]" style="border-radius:3px;width:100%;object-fit:cover;max-height:420px" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Block 2: three cards -->
+  <section class="content-dark">
+    <div class="container">
+      <div class="section-tag">What we do</div>
+      <div class="section-title">[Section heading]</div>
+      <div class="section-sub">[One-line intro]</div>
+      <div class="card-grid">
+        <div class="card"><h3>[Card title]</h3><p>[Short description]</p></div>
+        <div class="card"><h3>[Card title]</h3><p>[Short description]</p></div>
+        <div class="card"><h3>[Card title]</h3><p>[Short description]</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Block 3: tick list -->
+  <section class="content-light">
+    <div class="container">
+      <div class="section-tag">Why work with us</div>
+      <div class="section-title">[Section heading]</div>
+      <ul class="check-list">
+        <li>[Point 1]</li>
+        <li>[Point 2]</li>
+        <li>[Point 3]</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═════════ PAGE CONTENT ENDS HERE ═════════ -->
+
+  <!-- CTA -->
+  <div class="cta-band">
+    <div class="section-tag">Get in touch</div>
+    <h2>[Closing headline]</h2>
+    <p>[One line telling them what to do next.]</p>
+    <div class="cta-btns">
+      <a href="apply.html" class="btn-navy">Start application →</a>
+      <a href="mailto:sales@topshelfbrands.co.uk" class="btn-outline-navy">Email the trade team</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">T</div>
+            <div class="logo-text">
+              <strong>TopShelf</strong>
+              <span>Brands</span>
+            </div>
+          </a>
+          <p>[Short, accurate one-line description of the business.]</p>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="apply.html">Apply for account</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><span>sales@topshelfbrands.co.uk</span></li>
+            <li><span>[Your real phone number]</span></li>
+            <li><span>[Your registered address]</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 TopShelf Brands Ltd. Registered in England &amp; Wales, company no. [number]. VAT no. [number].</p>
+        <div class="footer-bottom-links">
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="trade-terms.html">Trade terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+  </script>
+
+</body>
+</html>
